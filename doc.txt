@@ -1,0 +1,13 @@
+Project 2: Maternal Mortality II
+
+This project loads a maternal mortality dataset from a CSV file and allows the user to:
+- Display the full dataset
+- Perform single factor analysis
+- Generate a primary condition overview
+- Explore patterns across multiple factors
+
+Author: Mohammed Ahmed
+Date: 11/5/25
+
+Usage:
+Run the program and follow the on-screen menu to choose analysis options.

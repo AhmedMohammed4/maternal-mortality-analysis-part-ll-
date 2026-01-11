@@ -1,0 +1,27 @@
+# Ignore compiled object files
+*.o
+*.obj
+
+# Ignore executables
+*.exe
+*.out
+*.app
+
+# Ignore build or output folders
+/build/
+/bin/
+/debug/
+/release/
+
+# Ignore IDE/editor configs
+.vscode/
+.idea/
+*.code-workspace
+
+# Ignore logs and temporary files
+*.log
+*.tmp
+
+# Ignore OS-specific files
+.DS_Store
+Thumbs.db
