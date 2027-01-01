@@ -1,61 +1,41 @@
-Project 2: Maternal Mortality II
-Author: Mohammed Ahmed
-Date: 11/5/25
+# Maternal Mortality Analysis, Part 2
 
-Overview:
-This project analyzes maternal mortality data from a CSV file. 
-The program provides several analysis options, including displaying the data, analyzing a single factor, 
-generating a primary condition overview, and exploring multi-factor patterns.
+I wrote this program for UIC CS 141. It is part 2 of my maternal mortality analysis.
 
-Folders and Structure (for GitHub):
-- src/        --> Contains the main C++ program files
-    - main.cpp
-- data/       --> Contains your CSV datasets
-    - maternal_mortality.csv (or other datasets you use)
-- Project2_Maternal_Mortality_II.txt (this file)
-- README.md   --> Optional project summary
-- .gitignore  --> Optional
+## What the program does
 
-Program Functionality:
-1. Load CSV file
-2. Display all data
-3. Single Factor Analysis
-   - Prompts for a factor
-   - Counts unique values
-   - Sorts and displays the results
-4. Primary Condition Report
-   - Pregnancy-related vs non-pregnancy-related overview
-   - Display top-N categories if needed
-5. Multi-Factor Pattern Exploration
-   - Filter dataset by three factors and values
-   - Find most frequent conditions
+The program loads a CSV file of maternal mortality records and then shows a menu. I can display the full dataset, analyze one column, look at the primary condition, or search for a pattern across three factors.
 
-Code Overview:
-- loadCSV(filename)                --> Reads CSV into a vector of vectors
-- showAllData(dataset)             --> Prints the dataset
-- getColumnIndex(headers,factor)   --> Finds column index by name
-- tallyCategories(values,total)    --> Counts unique values and calculates percentages
-- sortFactors(data,byName,ascending) --> Sorts FactorData by name or count
-- isPregnancyCondition(condition)  --> Checks if condition is pregnancy-related
-- firstNChars(str,n)               --> Returns first n characters of string
-- analyzeSingleFactor(dataset)     --> Performs single factor analysis
-- primaryConditionReport(dataset)  --> Displays pregnancy vs non-pregnancy overview
-- multiFactorAnalysis(dataset)     --> Finds patterns across three factors
-- main()                            --> Menu interface for program
+The CSV header row names the columns: `resident_status`, `education`, `month_of_death`, `age_recode`, `place_of_death`, `martial_status`, `manner_of_death`, `race`, `occupation`, and `condition_1`.
 
-Usage Instructions:
-1. Compile main.cpp using your C++ compiler.
-2. Run the executable.
-3. Enter the name of the CSV dataset when prompted.
-4. Choose from the menu options:
-   - 1: Display Data
-   - 2: Single Factor Analysis
-   - 3: Primary Condition Overview
-   - 4: Multi-factor Pattern Exploration
-   - 5: Exit Program
+After the file loads, the menu options are:
 
-Notes:
-- The program handles basic CSV parsing.
-- Sorting is done using insertion sort.
-- Percentages are calculated to one decimal place.
-- Pregnancy-related conditions are detected if the condition starts with 'O'.
+1. Display data. Prints every row, including the header.
+2. Single Factor Analysis. Asks for a column name, then whether to sort by category or by record count, and whether the order should be ascending or descending. It prints each unique value with its count and percentage.
+3. Primary Condition Overview. Uses the `condition_1` column. I can show how many records are pregnancy-related versus non-pregnancy-related, or list the top N condition codes. A code counts as pregnancy-related when it starts with `O`. Top N groups codes by their first three characters.
+4. Multi-factor Pattern Exploration. Asks for three column names and a value for each. It keeps only the rows that match all three, then reports the most frequent `condition_1` code among those rows, using the first three characters of the code.
+5. Exit the Program.
+
+If the file cannot be opened, or if it has no data rows, the program prints an error and stops.
+
+## Data files
+
+The three CSV files sit in the repository root next to `main.cpp`. They use the same columns and differ in size:
+
+- `small_data.csv` has 10 records. I use it for a quick check.
+- `medium_data.csv` has 200 records.
+- `large_data.csv` has 1101 records.
+
+## How to build and run
+
+From the repository root:
+
+```
+g++ main.cpp -o mm2 && ./mm2
+```
+
+When the program asks for a file name, enter one of the CSV files, for example `small_data.csv`. Then pick a menu option.
+
+## Coursework
+
+This is UIC CS 141 coursework.
